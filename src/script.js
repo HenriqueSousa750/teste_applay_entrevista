@@ -169,7 +169,7 @@ function salvar() {
   
   // Fazer validações aqui
     if (!validar_cpf()){mostrarErro('CPF invalido'); return;}
-    if (cpf_cadastrado(cpf_limpo)){ mostrarErro('Este CPF já está cadastrado no sistema.'); return; }
+    if (cpf_cadastrado(cpf_limpo) && id == ''){ mostrarErro('Este CPF já está cadastrado no sistema.'); return; }
     if (!validar_nome()){mostrarErro('Nome invalido'); return;}
     if (idade <= 16) {mostrarErro('Voce precisa ter mais de 16 anos'); return ;}
     if (!validar_botoes()){mostrarErro('Você precisa de pelo menos uma habilidade!'); return;}
